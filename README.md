@@ -62,7 +62,9 @@ From this same project session, supply an explicit path to an approved completed
 activity outside Git and a question about the ride. Start with the
 [first-review contract](docs/explanation/FIRST_RIDE_REVIEW.md): the first result
 is a read-only field and timing-quality inventory, followed by a qualified review.
-No live bridge, simulator, account login or coaching installation is required.
+No live bridge, simulator or account login is required. For repeatable power/HR/
+cadence summaries over explicit intervals, use the [read-only FIT command](docs/howto/SHARED_LIBRARY_REVIEW.md#read-only-fit-interval-command);
+interpretation and race-boundary qualification remain agent-assisted.
 
 For an upcoming race, preserve a dated private plan and predictions before racing;
 then compare the result and recording with those original expectations under the
@@ -72,6 +74,19 @@ for approved inputs from `$HOME/FitnessData` (`/home/jack/FitnessData` on this
 machine). Each recorder may write into its own local library; the library's
 `SYNCHRONIZATION.md` describes optional rsync collection. Keep temporary processing
 outside the data library and completed-evidence publication separate.
+
+### After a race
+
+1. Stop recorders normally and check their closure/status; leave active recordings
+   on their recording host until ready for collection.
+2. Supply explicit FIT/recording paths and the latest ZwiftPower export below.
+   Check the selected synchronized library before uploading duplicate files.
+3. Note where racing ended and cooldown began, your objective and any decisive
+   moment or device problem. Activity duration is not necessarily race duration.
+4. Request a review, then approve its finalized private evidence bundle separately.
+   Reviewing a result does not import it into the finder database.
+
+Follow the [closeout and shared-library procedure](docs/howto/SHARED_LIBRARY_REVIEW.md#race-closeout-sequence).
 
 ## Common commands
 

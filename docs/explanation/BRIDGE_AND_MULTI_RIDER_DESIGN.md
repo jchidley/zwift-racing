@@ -21,6 +21,14 @@ For the next human-ridden race, plan a private evidence bundle joining **bike te
 | Sauce for Zwift | Live client context, including the tested self-rider draft stream, alongside overlapping effort/movement fields. | Preserve draft values as source-reported until semantics/units are qualified; do not label them measured watts saved. Nearby-rider/group-position capture is not established by the self-rider tests. |
 | ZwiftPower | Supplied event/category result, placing, result time and applicable classification/status, plus summaries where available. | Record retrieval time and provisional/final state; category results, exclusions and timing can differ from an on-screen finish. It is not a continuous tactical trace. Do not assume access, eligibility or every field. |
 
+Life Fitness owns binary recording interpretation and can supply versioned,
+qualified decoded observations and analysis evidence. Zwift Racing verifies the
+selected input identities and consumes those results for race-context review;
+it does not create a second bike decoder. Preserve admitted versus excluded rows,
+source-loss baselines versus increments, and receipt versus acquisition clocks.
+A clean structural close is not full semantic or physical qualification. Keep
+reader/reference investigations and measurement-interface work with their owner.
+
 These are complementary views, not four independent measurements: FIT and Sauce can reflect the same Zwift state, and bike telemetry may share the sensor feeding Zwift. Preserve each original instead of averaging disagreements away. Fitness Bridge owns sensor acquisition/processing/output; Life Fitness owns hardware/control. Coach consumes explicitly approved recordings and coordinates their interpretation. No sibling implementation changes are implied.
 
 ### Before the race

@@ -65,8 +65,15 @@ not certify all historical findings fixed or turn untriaged ideas into requireme
 
 - [x] Adopt S1–S4 as documentation only (D1, 2026-11-03): independent recorded review, explicit numerical semantics, narrowly selected examples, and qualified/private evidence. See the [contract](docs/explanation/FIRST_RIDE_REVIEW.md#adopted-standards--2026-11-03) and [adoption scope](docs/reference/EVIDENCE_LIBRARY.md#coach-status-pre-consolidation).
 - [x] Document D2: clarified S4 and adopted S5–S8, including research applicability limits and the private before/after workflow. See [D2 scope](docs/reference/EVIDENCE_LIBRARY.md#coach-status-pre-consolidation). Documentation adoption is not implementation or physiological acceptance.
-- [ ] When an approved implementation needs them, enforce explicit observation/parameter/evidence boundaries and focused positive/negative checks (E2). No physiological model framework, runtime or application gate selected.
-- [ ] With the first justified coaching implementation, enforce S2/S3 through a validated input boundary and synthetic positive/negative regressions with independently calculated expectations (E1). No runtime or exact implementation files selected yet; existing metric-validation work below remains open.
+- [ ] When an approved implementation needs them, enforce explicit observation/parameter/evidence boundaries and focused positive/negative checks (E2). No physiological-model framework, model runtime or model-validation gate selected. The read-only review runtime is a separate decision.
+- [x] Enforce the bounded FIT interval S2/S3 path with frozen validated records,
+  timing/coverage policy and evidence-labelled intervals; synthetic numerical and
+  actual decoder/CLI regressions exercise the selected E1 requirements. This does
+  not complete cross-source interpretation or physiological-model qualification.
+- [x] Adopt PS1–PS6 documentation tranche D (2026-11-07): retain finder boundaries,
+  select the narrow review runtime, distinguish boundary evidence, consume owning
+  decoders and use new-work-only adoption. See the [decision and tranche limits](docs/explanation/FIRST_RIDE_REVIEW.md#implementation-decision--adopted-2026-11-07).
+  Documentation adoption does not complete PS-E1/PS-E2 enforcement or migration.
 
 No coaching application exists to migrate (M1/M2); do not refactor historical diagnostics into a coaching framework. Implementation and publication still require their applicable task scope.
 
@@ -79,10 +86,25 @@ Select the event with the existing finder. Follow the [race-planning/review cont
 - [ ] If stronger claims need it, obtain an explicitly supplied durable private evidence location and verify only the relevant prior-work evidence. Do not rescan the profile automatically; keep predictive claims limited if evidence is unavailable.
 - [ ] Prepare the [four-source recording plan](docs/explanation/BRIDGE_AND_MULTI_RIDER_DESIGN.md#race-recording-integration): identify existing bike/Sauce recorder outputs and private destinations, approved preflight, open-ended explicit start/stop and post-race timing alignment; arrange explicit Zwift FIT and ZwiftPower inputs. Confirm present Sauce readiness/entitlement, not merely historical success. Do not build new acquisition here.
 - [x] Approve and install the open-ended Sauce launcher/recorder, preserve verified backups, and pass installed non-login preflight and 132 offline Windows recorder tests; see [installation evidence and limits](docs/reference/EVIDENCE_LIBRARY.md#coach-status-pre-consolidation).
-- [ ] Separately qualify actual terminal start/stop and live race coverage; installed synthetic checks do not establish those results.
-- [ ] On approved supplied inputs, verify rider/event identity, inventory fields and per-source coverage, then align bike telemetry, Zwift FIT and Sauce clocks with held-out checks. Retain raw timestamps, offset/drift uncertainty and gaps; do not reuse the old fixed offset blindly.
+- [x] Inspect an actual Sauce capture with usable samples and a normal stop-file
+  result (2026-11-07). This does not independently establish the terminal key
+  mechanism or complete official race coverage.
+- [ ] Reconcile exact race-opening coverage using approved FIT/Sauce/result evidence;
+  retain rider-confirmed finish/cooldown separately from subsecond timing.
+- [x] Match the approved November 7 FIT/Sauce/result identities, inspect coverage,
+  and check an exploratory Sauce/FIT alignment on held-out data. Consume Life
+  Fitness's versioned bike analysis after matching FIT, chunk-prefix and closure
+  hashes; see [current evidence limits](STATUS.md#recorded-race-workflow-follow-through--2026-11-07).
+- [ ] Establish acquisition-time bike/FIT alignment only if a concrete review
+  question requires it. Existing receipt-window comparisons retain their limits;
+  do not duplicate Life Fitness's decoder or its Reporting 11/06B backlog.
 - [ ] After the race, compare the preserved plan with supported effort/tactical evidence and the supplied dated ZwiftPower result/status. Reconcile boundaries and disagreements; separate measurements, adherence and uncertain explanations. Missing sources narrow claims but do not block FIT-only review; optional video or immediate notes may help.
-- [ ] Retain the private plan/review and minimal provenance outside Git; record only a safe, scoped acceptance summary. One result does not prove a strategy caused improvement.
+- [x] Retain the November 7 review, inputs/check provenance and rider-confirmed
+  cooldown privately; publish only a scoped status summary here. See the review
+  closeout below. No pre-race plan was supplied for that review.
+- [ ] For the next planned race, preserve its pre-race plan and later assessment
+  together. A completed unplanned review does not satisfy plan-versus-outcome
+  assessment, and one result does not prove a strategy caused improvement.
 
 Tool development, a maximal test and model calibration are not prerequisites for the first conditional plan. Numerical model work needs a separate justified task; do not change configured CP/FTP/W′ merely because a planning workflow uses them.
 
@@ -108,35 +130,69 @@ This pilot does not implement a maintained review command, select the applicatio
 - [x] Inspect Fitness Bridge recording support: its production bridge has no
   maintained recorder/output-path option to configure (2026-11-07). Do not build
   one implicitly or treat synthetic fixtures/private trial evidence as a recorder.
-- [ ] Select actual synchronization source/collector hosts, native library paths
-  and machine/session ownership before transferring private recordings or enabling
-  scheduling. The library's `SYNCHRONIZATION.md` supplies manual rsync options;
-  no host selection or sync job is implied.
+- [x] Select host-local source/collector paths for approved manual collection and
+  exercise missing-files-only transfers, with stopped-session and checksum checks
+  (2026-11-07). Private machine/session details stay with the library evidence.
+- [ ] Retain a repeatable manual collection receipt/conflict policy, explicitly
+  handle the retained interrupted-transfer temporary file, and verify new inputs
+  in the existing backup/recovery process. Scheduling remains optional/deferred;
+  no sync service is implied by successful manual transfers.
 - [x] Publish Life Fitness direct-host and `bikectl` native-home defaults with
   existing legacy/binary lifecycle semantics (`c47b60e`, 2026-11-07), including
   isolated-path tests and local recording/sync guidance.
-- [ ] Reconcile the canonical Life Fitness checkout's pre-existing untracked files
-  with newer upstream before between-session client rebuild/reinstallation. The
-  fast-forward refused safely; originals and the clean tested worktree are retained.
-  Do not delete/move evidence or interrupt an ongoing ride implicitly. Preserve
-  intentional Git recordings and read-only `life_cycle` source evidence.
+- [x] Reconcile the Life Fitness checkout/client-adoption follow-up through owning
+  commits `74dfb7a` and `8fcb73d`: clean canonical checkout inspected, installation
+  and subsequent normal recording/Finish documented. Physical release and general
+  reliability remain outside that qualification; no live operation was repeated.
 - [x] Audit the exact migration originals and supplied pilot dependencies
   (2026-11-07): all 250 originals still match inventory hashes; five pilot evidence
   files retain historical path references. Preserve these sources and frozen paths.
   This bounded audit does not prove every consumer portable; no deletion or source
   retirement is approved, and the obsolete Coach checkout stays archived.
 
-### Supporting ride-review implementation — deferred until justified
+### November 7 review closeout
+
+- [x] Publish the approved 22 final review/source/check/index artifacts plus receipt,
+  including rider-confirmed cooldown and owning bike reports; synchronize all 23
+  files with matching SHA-256 hashes, without overwrite/deletion (2026-11-07).
+  See [publication evidence](STATUS.md#recorded-race-workflow-follow-through--2026-11-07).
+- [ ] Resolve the tactical context around disappearance of positive source draft;
+  observations alone do not establish a group split or causal pacing mistake.
+- [ ] Evaluate a supplied frozen prediction if available; otherwise explicitly
+  label an earlier-only replay retrospective. Do not import the result or tune
+  the active estimator implicitly.
+
+### Supporting ride-review implementation — adopted direction, enforcement pending
 
 Contract: [FIRST_RIDE_REVIEW.md](docs/explanation/FIRST_RIDE_REVIEW.md).
 
 Initial approved-path intake, read-only field/time inspection and exploratory recommendations have occurred; see [current state and evidence limits](docs/reference/EVIDENCE_LIBRARY.md#coach-status-pre-consolidation). These are not a completed implementation or accepted first-review milestone.
 
-- [ ] Select the smallest suitable parser/runtime and scope the local review command from intake findings; no placeholder application or simulator. Python/uv with `fitdecode` remains a candidate, not an adopted decision.
-- [ ] Implement a reproducible read-only review command with data-quality limits, declared-policy effort summaries, inspectable time blocks/windows and provisional phase labels. This is proposed implementation work, not authorized by documentation reconciliation.
+- [x] Select Python/uv with pinned fitdecode for a narrow read-only FIT review
+  command, leaving Rust finder/JavaScript evaluator unchanged. Dependency/runtime
+  declarations are not installed or mechanically enforced by this decision.
+- [x] PS-E1: implement the read-only FIT intake/explicit-interval command in
+  `tools/analysis/ride_review/review.py` with synthetic `tests/ride_review/`.
+  Power/HR/cadence/work, explicit coverage, units, missing/zero, duplicate fields,
+  timer pauses, interval evidence and CLI preservation/collision checks are covered.
+  Synthetic racing/cooldown and approved private FIT comparisons passed; see
+  [implementation qualification](STATUS.md#maintained-fit-interval-command--2026-11-07).
+  No automatic finish, sustained-best search or cross-source alignment is included.
+- [ ] PS-E2: align `.github/workflows/ci.yml` test/coverage execution with documented
+  state isolation and affected-test serialization; include maintained non-Rust
+  contract tests. Preserve existing gates and report live-service/lint limits.
+  This is gate alignment, distinct from D2's model-boundary E2.
+- [x] M: compare the approved November 7 FIT racing/cooldown intervals against
+  frozen declared-policy results; means, covered duration and work match. Use the
+  maintained path for new supported interval summaries. Frozen scripts/reports,
+  finder APIs, formula and history remain unchanged; one FIT is not broad support.
 - [ ] Retain full first-review acceptance evidence outside Git, with a safe summary here. The shared-library pilot now has a durable bounded review and input/check provenance, but maintained implementation, synthetic regressions and full acceptance remain incomplete; the earlier exploratory conversation alone is still insufficient.
-- [ ] Reproduce representative metrics and intervals independently against the maintained implementation. Prior exploratory agreement between decoders does not establish this gate.
-- [ ] Add synthetic positive/negative regressions for missing/zero, irregular sampling, gaps, pauses, duplicate/out-of-order timestamps, conflicting populated fields and exact timing boundaries (E1).
+- [x] Reproduce the maintained interval metrics with hand-derived synthetic
+  expectations and frozen independent arithmetic for the approved private FIT.
+  Checks cover the selected power/HR/cadence/work scope, not all future metrics.
+- [x] Add synthetic positive/negative regressions for missing/zero, irregular
+  sampling, gaps/pauses, duplicate/out-of-order timestamps, conflicting populated
+  fields, developer-field identity and exact interval endpoints for the FIT path.
 
 Use only explicitly approved inputs; prior approval of one file does not authorize searching personal folders, fetching account data or selecting additional activities.
 

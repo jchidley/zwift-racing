@@ -159,6 +159,108 @@ were retired. The private follow-through evidence is
 recovery, original-dependency audit and current-backup logs. No synchronization
 job, account access, live acquisition or device operation was performed.
 
+## Recorded-race workflow follow-through — 2026-11-07
+
+Manual missing-files-only collection between the selected host-local libraries
+was exercised, including deferring an active bike session until stopped. Selected
+FIT, Sauce, bike and result inputs were checksum-verified; no database import,
+model change or scheduled synchronization was performed. One interrupted-transfer
+temporary file was retained. Copies do not establish fresh backup/restore coverage.
+
+A private FIT/Sauce/result review now includes rider-confirmed cooldown context
+and qualified bike evidence from Life Fitness commit `8fcb73d`. Its November 7 FIT,
+all selected chunk bytes plus header, closure and linked production-summary hashes
+match the local inputs. The owning installation record (committed in `74dfb7a`)
+documents the updated client's normal startup path and subsequent Finish/closure;
+the earlier checkout/installation follow-up is superseded by that evidence.
+The remote owning checkout was clean at `8fcb73d` when inspected. No new live
+qualification or rerun of its reader test suites is claimed here.
+
+Life Fitness retains residual reference exclusions and degraded-coverage limits;
+receipt-window cadence agreement is not acquisition synchronization or physical
+calibration. No divisor change is selected. Reader/reference and measurement
+interface work remain in that repository. The review retains unresolved precise
+race-opening timing and tactical context; no prospective prediction was identified
+in this session, so no prediction-accuracy claim is made.
+
+Private working evidence: `20261107-revised-ALUhC46v` under
+`~/.local/share/zwift-race-finder/reviews/`, including `integration.json` and
+commit-scoped owning reports. The approved 22 artifacts plus publication receipt are now published under
+`projects/zwift-race-coach/reviews/2026-11-07-integrated-race-review/` and the new
+`shared/sessions/2026-11-07-tour-of-watopia.md` index in FitnessData. All 23 files
+were synchronized to the selected collector with matching SHA-256 hashes, no
+overwrite/deletion and original sources retained. The publication receipt owns
+the exact allowlist; `publication-verification.json` in the private working run
+records remote readback. Frozen reports retain their pre-publication context;
+the receipt establishes publication. Fresh backup/restore remains unqualified.
+This is an agent-assisted workflow, not a maintained review command or complete
+four-source acquisition-time alignment. Relevant docs were updated against
+Zwift Racing `1bf2afc`; validation is recorded in that private run.
+
+## Review standards adoption — 2026-11-07
+
+The owner approved PS1–PS6 documentation tranche D, Python/uv with pinned
+fitdecode for the narrow read-only FIT review path, and new-work-only adoption.
+The [review contract](docs/explanation/FIRST_RIDE_REVIEW.md#implementation-decision--adopted-2026-11-07)
+owns the decision; selected examples and the queue distinguish retained finder
+boundaries from pending review enforcement and CI alignment. No maintained review
+command, dependency declaration or coaching regression suite was added. Historical
+reports/scripts and the published November 7 bundle remain unchanged.
+
+Inspection against `1bf2afc` plus the six existing uncommitted workflow-doc changes
+found a documented/CI execution mismatch: CI test/coverage commands do not apply
+the guide's HOME/XDG isolation and affected-test serialization. This is recorded
+as PS-E2 work, not fixed by documentation or evidence of observed state corruption.
+The five maintained saved-prediction evaluator tests passed during review and
+adoption. Adoption checks resolved 103 local Markdown links/anchors across seven
+changed documentation files, and `git diff --check` passed. A renamed task-anchor
+reference was corrected after the first link check. Private check evidence is
+`standards-adoption-ToKjGJ1a` under `~/.local/share/zwift-race-finder/reviews/`.
+Rust tests, live searches/imports, reader suites and full CI were not rerun. The numerical examples do not establish source truth,
+acquisition-time alignment, physiological validity or general predictive accuracy.
+
+PS-E1 implementation, PS-E2 gate alignment and bounded migration remain separate
+approvals. The next coding task is one validated explicit-interval FIT summary
+with synthetic race/cooldown, missing/gap and CLI preservation/collision checks;
+no additional recording or upload is needed to begin those synthetic tests.
+
+## Maintained FIT interval command — 2026-11-07
+
+The subsequently approved bounded PS-E1 task is implemented in
+`tools/analysis/ride_review/review.py`, with synthetic tests in `tests/ride_review/`.
+Python 3.11+ and fitdecode 0.11.0 are declared in script metadata, run through uv.
+The command validates records, timer events, units, field identity/conflicts,
+explicit UTC interval evidence and gap policy before computing power/HR/cadence
+means and recorded work. It reports per-field coverage, preserves missing versus
+zero and original timing summaries, refuses existing outputs and leaves inputs
+unchanged. See [usage and limits](docs/howto/SHARED_LIBRARY_REVIEW.md#read-only-fit-interval-command).
+
+Twenty-six focused tests passed after pre-commit review, including synthetic FIT
+fractional/alternate cadence and fail-closed malformed definitions, decoding/CRC,
+race-plus-cooldown, gaps/pauses, fractional bounds, input change and late output
+collision. Scoped Ruff lint/format checks passed. The approved private November 7
+FIT's racing/cooldown means, coverage durations and work matched frozen independent
+arithmetic under the same policy. Original FIT and published reports were retained.
+Private acceptance/check evidence is `maintained-fit-Ep27dm8T` under
+`~/.local/share/zwift-race-finder/reviews/`; its receipt binds the actual source
+hashes against HEAD `1bf2afc` plus existing uncommitted documentation and this task.
+
+This is a maintained numerical command, not automatic finish detection, a
+physiological review engine, sustained-best search or cross-source alignment.
+The receipt-clock and interpretation qualifications in the published review remain.
+No Rust source, active estimator, database, CI or installed recorder changed.
+A context-isolated same-family review identified a fractional-cadence omission;
+standard fractional/alternate cadence is now resolved explicitly with conflict
+checks. Decoder parsing also fails closed rather than dropping recovery warnings.
+The revised source retains the private acceptance values on Python 3.11. The
+reviewer rechecked the correction and all 26 tests, finding no new material defect;
+this was context-isolated same-family review, not cross-family verification.
+Pre-commit evidence is `fit-ci-closeout-pjPpqOy8` under the same private reviews root.
+PS-E2 CI alignment and broader interpretive acceptance remain open. Initial Python acceptance did not rerun Rust/live
+service tests; previous repository-wide
+formatting/Clippy debt is not claimed fixed. Acceptance outputs remain private working
+evidence, not a replacement publication or synchronized bundle.
+
 ## Current focus
 
 Use the personal finder for race selection while comparing recency/current-form

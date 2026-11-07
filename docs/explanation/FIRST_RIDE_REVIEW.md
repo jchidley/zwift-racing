@@ -21,6 +21,22 @@ Do not search personal directories for an activity, download account data, or as
 
 For a race with multiple approved sources, use the [race recording integration plan](BRIDGE_AND_MULTI_RIDER_DESIGN.md#race-recording-integration) for bike telemetry, Zwift FIT, Sauce and ZwiftPower identity, timing, coverage and disagreement handling. Do not require those extra sources for a useful FIT-only review.
 
+## Boundary evidence
+
+Record the basis of each phase label and boundary before comparing intervals:
+
+| Evidence | What it establishes | What it does not establish |
+|---|---|---|
+| Source-reported result duration | The supplied result's timing measure | Its precise placement within another recording |
+| Observed effort/context transition | A change in the recorded stream | Finish, fatigue or tactical intent by itself |
+| Rider-confirmed purpose | Race/cooldown or other activity context | Subsecond official timing or sensor calibration |
+| Inferred timestamp | A hypothesis under stated assumptions | Independently observed race start/finish |
+
+Preserve rider statements with the private review. Confirmation may change the
+interpretation, not the raw observations. Keep any missing opening/finish coverage
+explicit; never synthesize samples or shift boundaries solely to match a result
+average. Separate a recorded racing portion from a fully captured official race.
+
 ## Report
 
 1. **Data quality:** present/missing fields, coverage, exclusions, gaps and the time basis used.
@@ -84,10 +100,72 @@ For the selected activity and first metrics:
 5. Preserve conflicting timer/elapsed summaries and timestamp spans explicitly rather than forcing agreement. Declare which basis each result uses and record discrepancies and limits.
 6. Resolve repeated decoded field names explicitly. A null duplicate must not overwrite a populated value; retain source identity where fields are distinct, and reject or report conflicting populated values rather than silently choosing the last one. Add focused synthetic regressions for these cases.
 
-Mechanical enforcement (E1, and D2's separately scoped E2) remains pending: implement the validated boundary and focused regressions with the first justified coaching code after parser/runtime selection. Migration (M1) is not required now because no coaching application exists; historical diagnostics remain historical.
+The maintained FIT interval command now enforces the selected sample/interval
+boundary and focused numerical/CLI regressions (bounded E1 scope). Full interpretive
+review acceptance, cross-source analysis and D2's model-boundary E2 remain separate;
+historical diagnostics remain historical.
 
-## Implementation decision
+## Implementation decision — adopted 2026-11-07
 
-Select language, parser and report generation as an explicit implementation decision informed by actual approved-input inspection, not by the mere existence of an export extension. Consult [STATUS.md](../../STATUS.md) for intake progress and current candidates, and [TASKS.md](../../TASKS.md) for pending selection and acceptance work. An exploratory review does not by itself select a runtime or complete implementation acceptance. Hand off supported observations and uncertainty to the [before-and-after race workflow](PACING_AND_RACE_EXPERIMENTS.md#s8--preserve-the-plan-before-evaluating-the-outcome); a reusable tool is not a prerequisite for making that plan. Build only the smallest repeatable workflow justified by the approved example. Existing historical Python/Node/C diagnostics do not select the coaching runtime.
+The owner selected **Python managed by uv, with a pinned fitdecode dependency**
+for the narrow read-only FIT review tool. The inspected private run used
+fitdecode 0.11.0; the maintained script now pins that version in PEP 723 metadata
+and requires Python 3.11+, with matching focused tests. The finder remains Rust;
+its existing JavaScript prediction evaluator is not migrated. This decision
+originally selected a path only. The subsequent bounded PS-E1 implementation now
+delivers [explicit FIT interval summaries](../howto/SHARED_LIBRARY_REVIEW.md#read-only-fit-interval-command),
+not an automatic or physiological coaching application.
 
-The owner approved the phase-aware interpretation, provisional phase labels, conflicting-time preservation and repeated-field rules above during the 2026-11-03 focused documentation reconciliation. They extend the documented contract only; mechanical enforcement remains pending.
+Adoption is new-work-only. Preserve historical scripts, private reports, frozen
+inputs and prior interpretation versions unchanged. The first maintained tool
+must use synthetic fixtures for its numerical contract, then compare declared-
+policy results against an approved private FIT. Differences must be explained,
+not hidden by changing timing or replacing reference results.
+
+### Project standards PS1–PS6
+
+These IDs supplement the existing S1–S8 contract, rather than renumbering it.
+Documentation tranche D is adopted; bounded FIT interval enforcement is implemented,
+while remaining enforcement and migration are separately scoped work in [Tasks](../../TASKS.md#supporting-ride-review-implementation--adopted-direction-enforcement-pending).
+
+| ID / disposition | Adopted constraint | Enforcement status and limit |
+|---|---|---|
+| PS1 / retain | Preserve finder SQL ownership, pure earlier-only fitting, precise measured seconds and explicit unavailability. | Existing finder APIs/tests are selected examples, not a new full-suite qualification or authority to change the estimator. |
+| PS2 / add enforcement | Raw decoding must pass through a validated record boundary before arithmetic; retain source, units, ordering, missing/zero and field-conflict semantics with an explicit timing/coverage policy. | Frozen validated records/activity/policy/intervals are implemented for the FIT command; its calculation entry rejects raw dictionaries. This guards accidental misuse, not deliberate Python runtime tampering. |
+| PS3 / clarify and enforce | An analysis interval retains bounds, clock basis, coverage, observed/inferred timing and evidence for its purpose. Result duration, recorded racing portion and cooldown are not interchangeable. | Synthetic race-plus-cooldown, incomplete opening and rider-confirmation tests exercise the FIT path. Confirmation changes interpretation, not sample bytes; tests cannot prove the statement true. |
+| PS4 / retain and clarify | Consume owning-project decoded evidence after source-identity checks; preserve admission, loss and clock qualifications. | Human review plus a small manifest check is sufficient initially. Do not create another bike decoder or a speculative shared schema. |
+| PS5 / clarify | A final review identifies inputs, calculation/decoder version, numerical policy, checks and reproduction steps. New outputs must not overwrite existing evidence. | Actual CLI input-preservation/collision tests and late-collision/input-change tests cover the FIT command. Exclusive creation is not atomic multi-file publication, conflict resolution or backup. |
+| PS6 / align enforcement | Executable gates should follow documented state isolation/concurrency and include the maintained non-Rust contract tests. | CI alignment is pending separately; no broad suppression, weakened gate or clean-CI claim follows from adoption. |
+
+Follow the [selected examples and their limits](../code-truth/PATTERNS.md#selected-first-party-examples).
+The maintained FIT interval calculation and matching tests are the selected bounded
+example; source validation is not physiological qualification. The private run is
+requirements evidence, not code to promote wholesale. Public mutable history/
+training structs do not demonstrate construction-time provenance enforcement.
+
+### Tranches and explicit exclusions
+
+- **D — documentation (adopted):** this contract, the shared-library procedure,
+  selected examples and affected status/queue entries. No application changes.
+- **PS-E1 — bounded FIT enforcement (implemented):** `tools/analysis/ride_review/`
+  and synthetic `tests/ride_review/`, with script-pinned dependency/runtime metadata.
+  One read-only FIT intake and explicit-interval summary path; no framework or
+  automatic race detection. Additional metrics or sources need their own checks.
+- **PS-E2 — gate alignment (pending):** `.github/workflows/ci.yml` and
+  `docs/howto/TESTING_GUIDE.md`; add a shared validation entry point only if it
+  removes consequential duplication. This PS-E2 is distinct from D2's earlier
+  observation/model-boundary E2. Preserve live-service and lint-debt disclosures.
+- **M — bounded adoption (exercised):** the November 7 approved FIT's supplied
+  racing/cooldown intervals match the frozen declared-policy means and work.
+  This is one input qualification, not universal FIT support. New reviews use the
+  maintained path where applicable; no frozen report or historical code rewrite.
+
+Acquisition, synchronization, application-database import, physical calibration,
+physiological models and finder API/formula migrations are outside this tool.
+Hand off qualified observations to the [before-and-after workflow](PACING_AND_RACE_EXPERIMENTS.md#s8--preserve-the-plan-before-evaluating-the-outcome).
+A reusable tool is not a prerequisite for a conditional plan.
+
+The phase-aware interpretation, conflicting-time preservation and repeated-field
+rules adopted on 2026-11-03 remain in force. November 7 adoption clarifies the
+implementation direction; it does not retroactively qualify exploratory checks
+as maintained enforcement or full first-review acceptance.

@@ -18,6 +18,26 @@ propose the smallest alternative rather than forcing a shared abstraction.
 | Validated, atomic measured-history ingestion | [`HistoryRecord::validate()`](../../src/history.rs), [`database_history.rs`](../../src/database_history.rs), [`import_zwiftpower_history`](../../src/bin/import_zwiftpower_history.rs), [`tests/history_import_tests.rs`](../../tests/history_import_tests.rs) | Validate complete batches, use database-owned transactions, preserve confirmed scores/history, reject unsupported schemas, prove rollback with a forced mid-batch failure, and prove unchanged-target preview and repeatability. This does not establish concurrent-writer or disk-full safety. |
 | Client geometry and source preservation | [`Database::import_client_routes()`](../../src/database.rs), [`tests/client_route_import_tests.rs`](../../tests/client_route_import_tests.rs), [`tests/elevation_consistency_tests.rs`](../../tests/elevation_consistency_tests.rs) | Preserve `u32` identity, fractional measurements, provenance and unknown versus zero; test invalid batches and rollback. Do not copy the history preview's unchanged-target guarantee: client preview can initialize/migrate schema. |
 
+For the new read-only review path, use these additional narrow precedents:
+
+| Pattern to follow | Implementation and matching tests | What to retain / what not to assume |
+|---|---|---|
+| Pure report arithmetic, precise units and explicit unavailable results | [`evaluatePredictions()`](../../tools/analysis/evaluate_predictions.mjs), [`prediction_evaluation_tests.mjs`](../../tests/prediction_evaluation_tests.mjs) | Separate pure calculation from CLI I/O; use exact seconds, inclusive bounds and null error for no supported targets. These tests do not qualify source authenticity, training chronology or the CLI filesystem boundary. |
+| New private report output | CLI in [`evaluate_predictions.mjs`](../../tools/analysis/evaluate_predictions.mjs) | Exclusive creation (`wx`) and private mode are the selected implementation pattern. Dedicated CLI collision/input-preservation tests must accompany the new review command; the existing pure evaluator tests do not exercise this path. Not multi-file atomic publication or a sync mechanism. |
+
+The [FIT interval implementation](../../tools/analysis/ride_review/review.py) and
+[synthetic decoder/CLI tests](../../tests/ride_review/test_review.py) now provide
+the bounded review example: frozen validated samples/activity/policy/intervals,
+pure interval arithmetic, explicit coverage/evidence and exclusive output. Follow
+these properties under the [adopted standards](../explanation/FIRST_RIDE_REVIEW.md#project-standards-ps1ps6),
+not a general coaching or cross-source alignment architecture. Python's boundary
+prevents ordinary accidental raw-dictionary entry, not deliberate runtime mutation.
+`HistoryRecord::validate()` and the importer's revalidation demonstrate validation
+before side effects, not unbypassable construction: its public fields remain
+mutable. `TrainingRace` likewise does not enforce source/rider provenance on its
+own. Retain those existing APIs for this adoption; do not mistake them for a
+validated review-domain type or start an unrelated finder migration.
+
 These tests are inspected examples, not a claim they ran during documentation
 adoption. Use the [testing guide](../howto/TESTING_GUIDE.md) for change-specific
 checks, isolation and separate populated-data accuracy qualification.

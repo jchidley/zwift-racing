@@ -135,6 +135,31 @@ Run OCR tests only when the feature and native prerequisites are available:
 zrf_check cargo test --features ocr -- --test-threads=1
 ```
 
+## FIT interval review
+
+From the canonical root in Bash, uv manages the pinned decoder environment.
+Tests generate synthetic CRC-valid FIT bytes and use temporary HOME/XDG and
+output paths for CLI subprocesses; no real rider data, database or network service
+is required after dependency resolution. Run these focused checks for changes to
+the Python review tool; Rust/model gates remain applicable to Rust/model changes.
+
+```bash
+uv run --with fitdecode==0.11.0 python -m unittest discover -s tests/ride_review -v
+uvx ruff check tools/analysis/ride_review/review.py tests/ride_review/test_review.py
+uvx ruff format --check tools/analysis/ride_review/review.py tests/ride_review/test_review.py
+```
+
+The script's PEP 723 metadata pins fitdecode 0.11.0 and requires Python 3.11+;
+keep the test invocation in step with that dependency. Tests exercise the real
+FIT decoder/CLI, missing versus zero, fractional interval endpoints, irregular
+sampling, gaps/pauses, field conflicts, ordering, boundary evidence, independent
+race/cooldown expected values, input-change detection and exclusive output
+creation. They do not prove every FIT device supported or a source claim true.
+Private acceptance uses an explicitly approved FIT and interval specification,
+a fresh output outside Git, frozen declared-policy comparisons and input hashes.
+Do not overwrite published reports or treat their old paths as writable fixtures.
+CI integration remains separately pending PS-E2.
+
 ## Evaluate saved personal predictions
 
 Use Node.js from the checkout root. Keep rider data and reports outside Git. This
