@@ -261,6 +261,41 @@ service tests; previous repository-wide
 formatting/Clippy debt is not claimed fixed. Acceptance outputs remain private working
 evidence, not a replacement publication or synchronized bundle.
 
+## CI alignment closeout — 2026-11-07
+
+PS-E2 is implemented: `.github/workflows/ci.yml` uses the shared tested
+`scripts/validation/isolated-state.sh` for Rust test and coverage execution,
+retaining Cargo/Rustup homes while replacing HOME/XDG state, clearing named
+credentials/config overrides and setting serial Rust test execution. A separate
+job runs Python 3.11 FIT tests, pinned scoped Ruff, the JavaScript evaluator and
+profile-export contracts, plus wrapper syntax/ShellCheck/regressions. Deprecated
+cache/Codecov action runtimes were updated; Codecov uses v5's `files` input and
+an optional existing secret. Its tokenless/account setup and upload were not
+verified or changed; the existing nonfatal upload policy remains.
+
+Local actionlint, Bash syntax, ShellCheck, wrapper regressions, 26 FIT tests,
+scoped Ruff and both JavaScript checks passed. The context-isolated same-family
+review checked the corrected FIT path and CI/isolation changes without finding
+another material defect. It is not cross-family verification or a remote CI pass.
+
+The first Rust attempt found cached integration binaries embedding the pre-move
+checkout path. Inspection confirmed that stale path; rebuilding only this
+package's generated cache resolved importer spawning. The fresh isolated serial
+suite then stopped at the existing live-service `test_verbose_mode` assertion;
+remaining targets after that failure were not claimed exercised. Rust formatting
+still fails and Clippy still reports 152 library errors. No gates were weakened,
+no tests skipped, and no source formula changed. Empty-state legacy results are
+not populated-data accuracy qualification. Tarpaulin is absent locally, so its
+full execution and Codecov upload were not run. GitHub execution is still pending.
+
+Evidence is `fit-ci-closeout-pjPpqOy8` under
+`~/.local/share/zwift-race-finder/reviews/`, with source/check hashes, local outputs,
+review scope, failed/rebuilt suite logs and source-matched private FIT acceptance.
+The FIT/workflow documentation was committed as `a4d0eec`; CI alignment is a
+separate change against that base. No publication, account, hardware or private
+input change accompanied this closeout. Broader interpretive review acceptance
+and the separately recorded Rust gate debt remain open.
+
 ## Current focus
 
 Use the personal finder for race selection while comparing recency/current-form

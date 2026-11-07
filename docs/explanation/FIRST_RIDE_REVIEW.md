@@ -135,7 +135,7 @@ while remaining enforcement and migration are separately scoped work in [Tasks](
 | PS3 / clarify and enforce | An analysis interval retains bounds, clock basis, coverage, observed/inferred timing and evidence for its purpose. Result duration, recorded racing portion and cooldown are not interchangeable. | Synthetic race-plus-cooldown, incomplete opening and rider-confirmation tests exercise the FIT path. Confirmation changes interpretation, not sample bytes; tests cannot prove the statement true. |
 | PS4 / retain and clarify | Consume owning-project decoded evidence after source-identity checks; preserve admission, loss and clock qualifications. | Human review plus a small manifest check is sufficient initially. Do not create another bike decoder or a speculative shared schema. |
 | PS5 / clarify | A final review identifies inputs, calculation/decoder version, numerical policy, checks and reproduction steps. New outputs must not overwrite existing evidence. | Actual CLI input-preservation/collision tests and late-collision/input-change tests cover the FIT command. Exclusive creation is not atomic multi-file publication, conflict resolution or backup. |
-| PS6 / align enforcement | Executable gates should follow documented state isolation/concurrency and include the maintained non-Rust contract tests. | CI alignment is pending separately; no broad suppression, weakened gate or clean-CI claim follows from adoption. |
+| PS6 / align enforcement | Executable gates should follow documented state isolation/concurrency and include the maintained non-Rust contract tests. | CI now uses the tested isolation wrapper and a separate FIT/JavaScript job. Rust gate failures remain explicit; no broad suppression or remote clean-CI claim follows. |
 
 Follow the [selected examples and their limits](../code-truth/PATTERNS.md#selected-first-party-examples).
 The maintained FIT interval calculation and matching tests are the selected bounded
@@ -151,10 +151,12 @@ training structs do not demonstrate construction-time provenance enforcement.
   and synthetic `tests/ride_review/`, with script-pinned dependency/runtime metadata.
   One read-only FIT intake and explicit-interval summary path; no framework or
   automatic race detection. Additional metrics or sources need their own checks.
-- **PS-E2 — gate alignment (pending):** `.github/workflows/ci.yml` and
-  `docs/howto/TESTING_GUIDE.md`; add a shared validation entry point only if it
-  removes consequential duplication. This PS-E2 is distinct from D2's earlier
-  observation/model-boundary E2. Preserve live-service and lint-debt disclosures.
+- **PS-E2 — gate alignment (implemented, remote execution unverified):**
+  `.github/workflows/ci.yml` and `docs/howto/TESTING_GUIDE.md` use the shared
+  `scripts/validation/isolated-state.sh`, covered by synthetic shell checks.
+  FIT/JavaScript checks run independently of known failing Rust gates. This PS-E2
+  is distinct from D2's observation/model-boundary E2; live-service, lint and
+  external-upload limits remain explicit.
 - **M — bounded adoption (exercised):** the November 7 approved FIT's supplied
   racing/cooldown intervals match the frozen declared-policy means and work.
   This is one input qualification, not universal FIT support. New reviews use the

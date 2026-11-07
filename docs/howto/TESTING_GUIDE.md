@@ -16,27 +16,27 @@ OCR tests additionally need the native libraries and model files described in [`
 
 ## Isolate writable application state
 
-Database/library tests can open default paths, not just CLI tests. Use fresh HOME
-and all three XDG directories, preserve the installed Cargo/Rustup homes, and
-exclude inherited credentials and config overrides. For example, define this
-Bash function in the current shell; it creates temporary state and removes only
-that directory when the command ends:
+Database/library tests can open default paths, not just CLI tests. The maintained
+[`isolated-state.sh`](../../scripts/validation/isolated-state.sh) wrapper creates
+fresh HOME and all three XDG paths, retains installed Cargo/Rustup homes, removes
+the named ZwiftPower credentials and application config overrides, and exports
+`RUST_TEST_THREADS=1`. It preserves cwd/argv and child exit status, and removes
+only its temporary state on ordinary exit. It is not a sandbox or a guarantee of
+cleanup after forced termination, and it does not remove checkout-local config.
+
+For the commands below, define this convenience function in Bash at the root:
 
 ```bash
-zrf_check() (
-    export CARGO_HOME="${CARGO_HOME:-$HOME/.cargo}"
-    export RUSTUP_HOME="${RUSTUP_HOME:-$HOME/.rustup}"
-    state=$(mktemp -d) || exit 1
-    trap 'rm -rf -- "$state"' EXIT
-    export HOME="$state"
-    export XDG_DATA_HOME="$state/data"
-    export XDG_CONFIG_HOME="$state/config"
-    export XDG_CACHE_HOME="$state/cache"
-    unset ZWIFTPOWER_PROFILE_ID ZWIFTPOWER_SESSION_ID ZRF_ZP_DEBUG
-    unset ZWIFT_SCORE ZWIFT_CATEGORY ZWIFT_DEFAULT_DURATION
-    unset ZWIFT_DEFAULT_TOLERANCE ZWIFT_DEFAULT_DAYS
-    "$@"
-)
+zrf_check() {
+    bash scripts/validation/isolated-state.sh "$@"
+}
+```
+
+Or invoke the wrapper directly:
+
+```bash
+bash scripts/validation/isolated-state.sh cargo test -- --test-threads=1
+bash tests/validation/isolated_state_tests.sh
 ```
 
 Keep the checkout root as cwd so fixtures resolve. Subprocess CLI tests additionally
@@ -144,9 +144,9 @@ is required after dependency resolution. Run these focused checks for changes to
 the Python review tool; Rust/model gates remain applicable to Rust/model changes.
 
 ```bash
-uv run --with fitdecode==0.11.0 python -m unittest discover -s tests/ride_review -v
-uvx ruff check tools/analysis/ride_review/review.py tests/ride_review/test_review.py
-uvx ruff format --check tools/analysis/ride_review/review.py tests/ride_review/test_review.py
+uv run --python 3.11 --with fitdecode==0.11.0 python -m unittest discover -s tests/ride_review -v
+uvx ruff==0.17.4 check --isolated --target-version py311 --select E4,E7,E9,F,I,UP tools/analysis/ride_review/review.py tests/ride_review/test_review.py
+uvx ruff==0.17.4 format --isolated --check tools/analysis/ride_review/review.py tests/ride_review/test_review.py
 ```
 
 The script's PEP 723 metadata pins fitdecode 0.11.0 and requires Python 3.11+;
@@ -158,7 +158,8 @@ creation. They do not prove every FIT device supported or a source claim true.
 Private acceptance uses an explicitly approved FIT and interval specification,
 a fresh output outside Git, frozen declared-policy comparisons and input hashes.
 Do not overwrite published reports or treat their old paths as writable fixtures.
-CI integration remains separately pending PS-E2.
+CI runs these checks on Python 3.11 in a separate job; `--isolated` makes the
+scoped Ruff policy independent of a developer's machine configuration.
 
 ## Evaluate saved personal predictions
 
@@ -231,3 +232,38 @@ Choose the changed module or function. A surviving consequential mutation indica
 ## Diagnose prerequisite failures
 
 If `openssl-sys` reports that it cannot run `pkg-config` or locate OpenSSL, install/expose the packages listed above and retry. Do not interpret that build failure as a failing application test.
+
+## CI execution and qualification
+
+The stable/beta/nightly Rust test matrix and the Tarpaulin coverage job use the
+same isolated-state wrapper. Cargo tests also pass `--test-threads=1` explicitly;
+coverage inherits the Rust test harness's `RUST_TEST_THREADS=1` environment setting.
+Tarpaulin's coverage flags are unchanged. Empty isolated state still does not
+qualify populated legacy accuracy or personal-estimator predictive performance.
+
+The separate FIT/JavaScript job runs the synthetic FIT decoder/CLI suite, scoped
+pinned Ruff checks, saved-prediction evaluator tests and browser-export contract
+tests. It also runs Bash syntax, ShellCheck and the wrapper regression checks.
+Those checks cover argv/cwd, toolchain preservation, credentials/config removal,
+HOME/XDG separation, serialization, cleanup and propagated failures. They do not
+block network access or exercise physical recording.
+
+Cache actions use v4. Codecov upload uses v5's `files` input and an optional
+existing `CODECOV_TOKEN` secret. Ordinary uploads require that secret or the
+organization's public tokenless-upload setting; fork uploads follow Codecov's
+rules. No secret or account setting was changed. The pre-existing nonfatal upload
+policy is retained; neither successful local coverage nor a nonfatal upload step
+proves remote upload succeeded. See the [Codecov migration guidance](https://github.com/codecov/codecov-action/tree/v5#v5-release).
+
+Rust formatting/Clippy gates remain strict. In the current sequential Rust job,
+a formatting failure still prevents later steps in that job; the new numerical
+job is independent. Local actionlint/shell checks do not establish GitHub runner,
+coverage or upload acceptance. Record actual failures in STATUS rather than
+adding broad suppressions, skipping tests or weakening gate exit codes.
+
+After a canonical checkout move, cached integration binaries can retain the old
+absolute `CARGO_BIN_EXE_*` path. If subprocess spawn fails while the current binary
+exists, inspect the compiled path before treating it as an application failure.
+Rebuilding only this package's generated artifacts (`cargo clean -p zwift-race-finder`,
+then the normal test command) fixes stale paths; do not change tests to search for
+fallback binaries or make package cleaning a routine gate.

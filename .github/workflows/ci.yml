@@ -30,19 +30,19 @@ jobs:
           components: rustfmt, clippy
       
       - name: Cache cargo registry
-        uses: actions/cache@v3
+        uses: actions/cache@v4
         with:
           path: ~/.cargo/registry
           key: ${{ runner.os }}-cargo-registry-${{ hashFiles('**/Cargo.lock') }}
       
       - name: Cache cargo index
-        uses: actions/cache@v3
+        uses: actions/cache@v4
         with:
           path: ~/.cargo/git
           key: ${{ runner.os }}-cargo-index-${{ hashFiles('**/Cargo.lock') }}
       
       - name: Cache cargo build
-        uses: actions/cache@v3
+        uses: actions/cache@v4
         with:
           path: target
           key: ${{ runner.os }}-cargo-build-target-${{ hashFiles('**/Cargo.lock') }}
@@ -57,7 +57,7 @@ jobs:
         run: cargo build --verbose
         
       - name: Run tests
-        run: cargo test --verbose
+        run: bash scripts/validation/isolated-state.sh cargo test --verbose -- --test-threads=1
 
   coverage:
     name: Code Coverage
@@ -72,10 +72,45 @@ jobs:
         run: cargo install cargo-tarpaulin
         
       - name: Run cargo-tarpaulin
-        run: cargo tarpaulin --verbose --workspace --timeout 120 --out xml
+        run: bash scripts/validation/isolated-state.sh cargo tarpaulin --verbose --workspace --timeout 120 --out xml
         
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@v5
         with:
-          file: cobertura.xml
+          files: cobertura.xml
+          token: ${{ secrets.CODECOV_TOKEN }}
           fail_ci_if_error: false
+
+  review-and-contracts:
+    name: FIT review and JavaScript contracts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Install minimum supported review Python
+        run: uv python install 3.11
+
+      - name: Check isolated-state wrapper
+        run: |
+          bash -n scripts/validation/isolated-state.sh tests/validation/isolated_state_tests.sh
+          shellcheck scripts/validation/isolated-state.sh tests/validation/isolated_state_tests.sh
+          bash tests/validation/isolated_state_tests.sh
+
+      - name: Test FIT decoder and interval CLI
+        run: uv run --python 3.11 --with fitdecode==0.11.0 python -m unittest discover -s tests/ride_review -v
+
+      - name: Lint and format FIT implementation
+        run: |
+          uvx ruff==0.17.4 check --isolated --target-version py311 --select E4,E7,E9,F,I,UP tools/analysis/ride_review/review.py tests/ride_review/test_review.py
+          uvx ruff==0.17.4 format --isolated --check tools/analysis/ride_review/review.py tests/ride_review/test_review.py
+
+      - name: Test saved predictions and profile export
+        run: |
+          node --test tests/prediction_evaluation_tests.mjs
+          node tests/history_export_tests.js

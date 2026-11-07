@@ -178,10 +178,12 @@ Initial approved-path intake, read-only field/time inspection and exploratory re
   Synthetic racing/cooldown and approved private FIT comparisons passed; see
   [implementation qualification](STATUS.md#maintained-fit-interval-command--2026-11-07).
   No automatic finish, sustained-best search or cross-source alignment is included.
-- [ ] PS-E2: align `.github/workflows/ci.yml` test/coverage execution with documented
-  state isolation and affected-test serialization; include maintained non-Rust
-  contract tests. Preserve existing gates and report live-service/lint limits.
-  This is gate alignment, distinct from D2's model-boundary E2.
+- [x] PS-E2: align CI test/coverage commands with the tested HOME/XDG isolation
+  wrapper and serial Rust harness policy; add independent FIT/JavaScript contract
+  checks. Static/actionlint and local wrapper/numerical checks passed. Strict Rust
+  gates remain failing as recorded in [CI closeout](STATUS.md#ci-alignment-closeout--2026-11-07);
+  no GitHub workflow/coverage/upload pass is claimed. This is gate alignment,
+  distinct from D2's model-boundary E2.
 - [x] M: compare the approved November 7 FIT racing/cooldown intervals against
   frozen declared-policy results; means, covered duration and work match. Use the
   maintained path for new supported interval summaries. Frozen scripts/reports,

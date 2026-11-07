@@ -42,6 +42,13 @@ These tests are inspected examples, not a claim they ran during documentation
 adoption. Use the [testing guide](../howto/TESTING_GUIDE.md) for change-specific
 checks, isolation and separate populated-data accuracy qualification.
 
+For test-state isolation, follow [`isolated-state.sh`](../../scripts/validation/isolated-state.sh)
+and [`isolated_state_tests.sh`](../../tests/validation/isolated_state_tests.sh):
+preserve toolchain paths before changing HOME, clear the named application
+credentials/overrides, retain cwd/argv and return the child failure status. Both
+CI tests and coverage call this same wrapper. It is not a security sandbox,
+network blocker or accuracy dataset; abrupt termination may defeat cleanup.
+
 ## Observed patterns
 
 | Pattern | Current form | Cost of breaking it |
