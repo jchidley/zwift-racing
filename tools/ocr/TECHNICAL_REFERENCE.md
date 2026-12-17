@@ -199,11 +199,8 @@ brew install tesseract
 ```
 
 ### 3. Debug Visualization
-Always start debugging with visual output:
-```bash
-mask debug screenshot.jpg  # Python
-# Creates annotated image showing extraction regions
-```
+Use [local region inspection](SETUP_GUIDE.md#local-region-inspection-and-calibration)
+to draw extraction regions on a screenshot.
 
 ## Zwift Physics Notes
 

@@ -162,11 +162,15 @@ This pilot does not implement a maintained review command, select the applicatio
   label an earlier-only replay retrospective. Do not import the result or tune
   the active estimator implicitly.
 
-### Supporting ride-review implementation — adopted direction, enforcement pending
+### Supporting ride-review implementation — bounded command, acceptance pending
 
 Contract: [FIRST_RIDE_REVIEW.md](docs/explanation/FIRST_RIDE_REVIEW.md).
 
-Initial approved-path intake, read-only field/time inspection and exploratory recommendations have occurred; see [current state and evidence limits](docs/reference/EVIDENCE_LIBRARY.md#coach-status-pre-consolidation). These are not a completed implementation or accepted first-review milestone.
+The initial approved-path intake, field/time inspection and exploratory
+recommendations preceded the maintained command. See the
+[pre-consolidation evidence limits](docs/reference/EVIDENCE_LIBRARY.md#coach-status-pre-consolidation)
+and the [maintained command qualification](STATUS.md#maintained-fit-interval-command--2026-11-07).
+Neither establishes full first-review acceptance.
 
 - [x] Select Python/uv with pinned fitdecode for a narrow read-only FIT review
   command, leaving Rust finder/JavaScript evaluator unchanged. Dependency/runtime
@@ -188,7 +192,11 @@ Initial approved-path intake, read-only field/time inspection and exploratory re
   frozen declared-policy results; means, covered duration and work match. Use the
   maintained path for new supported interval summaries. Frozen scripts/reports,
   finder APIs, formula and history remain unchanged; one FIT is not broad support.
-- [ ] Retain full first-review acceptance evidence outside Git, with a safe summary here. The shared-library pilot now has a durable bounded review and input/check provenance, but maintained implementation, synthetic regressions and full acceptance remain incomplete; the earlier exploratory conversation alone is still insufficient.
+- [ ] Retain full first-review acceptance evidence outside Git, with a safe summary
+  here. The pilot's bounded review and input/check provenance, the maintained
+  FIT command and its synthetic checks do not establish broader interpretive
+  acceptance, automatic race boundaries, cross-source alignment or physiological
+  validity.
 - [x] Reproduce the maintained interval metrics with hand-derived synthetic
   expectations and frozen independent arithmetic for the approved private FIT.
   Checks cover the selected power/HR/cadence/work scope, not all future metrics.

@@ -62,8 +62,9 @@ struct Args {
     verbose: bool,
 }
 
-
-
+fn finder_command(arguments: &str) -> ColoredString {
+    format!("cargo run --bin zwift-race-finder -- {arguments}").cyan()
+}
 
 fn generate_no_results_suggestions(args: &Args) -> Vec<String> {
     let mut suggestions = Vec::new();
@@ -72,15 +73,15 @@ fn generate_no_results_suggestions(args: &Args) -> Vec<String> {
         suggestions.push("Most races are short (20-30 minutes). Try:".to_string());
         suggestions.push(format!(
             "  • {} for short races",
-            "cargo run -- -d 30 -t 30".cyan()
+            finder_command("-d 30 -t 30")
         ));
         suggestions.push(format!(
             "  • {} for any race duration",
-            "cargo run -- -d 60 -t 120".cyan()
+            finder_command("-d 60 -t 120")
         ));
         suggestions.push(format!(
             "  • {} for time trials instead",
-            "cargo run -- -e tt".cyan()
+            finder_command("-e tt")
         ));
         suggestions.push("".to_string());
         suggestions.push("Common race durations:".to_string());
@@ -91,11 +92,11 @@ fn generate_no_results_suggestions(args: &Args) -> Vec<String> {
         suggestions.push("Time trials are less common. Try:".to_string());
         suggestions.push(format!(
             "  • {} for regular races",
-            "cargo run -- -e race -d 30 -t 30".cyan()
+            finder_command("-e race -d 30 -t 30")
         ));
         suggestions.push(format!(
             "  • {} for all event types",
-            "cargo run -- -e all".cyan()
+            finder_command("-e all")
         ));
         suggestions.push("".to_string());
         suggestions.push(
@@ -105,26 +106,23 @@ fn generate_no_results_suggestions(args: &Args) -> Vec<String> {
         suggestions.push("Group rides vary widely in duration. Try:".to_string());
         suggestions.push(format!(
             "  • {} for social rides",
-            "cargo run -- -e group -d 60 -t 30".cyan()
+            finder_command("-e group -d 60 -t 30")
         ));
         suggestions.push(format!(
             "  • {} for endurance rides",
-            "cargo run -- -e group -d 120 -t 60".cyan()
+            finder_command("-e group -d 120 -t 60")
         ));
     } else {
         suggestions.push("No events match your duration criteria. Try:".to_string());
         suggestions.push(format!(
             "  • {} for wider search",
-            format!("cargo run -- -t {}", args.tolerance * 2).cyan()
+            finder_command(&format!("-t {}", args.tolerance * 2))
         ));
         suggestions.push(format!(
             "  • {} for all event types",
-            "cargo run -- -e all".cyan()
+            finder_command("-e all")
         ));
-        suggestions.push(format!(
-            "  • {} to see more days",
-            "cargo run -- -n 3".cyan()
-        ));
+        suggestions.push(format!("  • {} to see more days", finder_command("-n 3")));
     }
 
     if args.days > 1 {
@@ -134,8 +132,6 @@ fn generate_no_results_suggestions(args: &Args) -> Vec<String> {
 
     suggestions
 }
-
-
 
 fn generate_filter_description(args: &Args, min_duration: u32, max_duration: u32) -> String {
     let mut parts = Vec::new();
@@ -490,8 +486,6 @@ async fn main() -> Result<()> {
         for (i, suggestion) in suggestions.iter().enumerate() {
             if i == 0 {
                 println!("\n{}", suggestion);
-            } else if suggestion.starts_with("  •") {
-                println!("{}", suggestion.replace("cargo run", &"cargo run".yellow()));
             } else {
                 println!("{}", suggestion);
             }
@@ -501,7 +495,7 @@ async fn main() -> Result<()> {
         println!("  • Look further ahead: {} (next 3 days)", "-n 3".cyan());
         println!(
             "  • See all available events: {}",
-            "cargo run -- -e all -d 60 -t 180".cyan()
+            finder_command("-e all -d 60 -t 180")
         );
         println!("  • Most races: 20-30 min | Time trials/Group rides: 60-90 min");
     } else {
@@ -1097,55 +1091,23 @@ mod tests {
     }
 
     #[test]
-    fn test_generate_no_results_suggestions() {
-        let race_args = Args {
-            event_type: "race".to_string(),
-            duration: 60,
-            tolerance: 15,
-            days: 3,
-            zwift_score: None,
-            tags: vec![],
-            exclude_tags: vec![],
-            show_unknown_routes: false,
-            verbose: false,
-            debug: false,
-        };
-        let suggestions = generate_no_results_suggestions(&race_args);
-        assert!(!suggestions.is_empty());
-        assert!(suggestions[0].contains("Most races are short"));
-        assert!(suggestions[1].contains("cargo run -- -d 30 -t 30"));
-
-        let tt_args = Args {
-            event_type: "tt".to_string(),
-            duration: 60,
-            tolerance: 15,
-            days: 3,
-            zwift_score: None,
-            tags: vec![],
-            exclude_tags: vec![],
-            show_unknown_routes: false,
-            verbose: false,
-            debug: false,
-        };
-        let suggestions = generate_no_results_suggestions(&tt_args);
-        assert!(!suggestions.is_empty());
-        assert!(suggestions[0].contains("Time trials are less common"));
-
-        let generic_args = Args {
-            event_type: "workout".to_string(),
-            duration: 60,
-            tolerance: 15,
-            days: 3,
-            zwift_score: None,
-            tags: vec![],
-            exclude_tags: vec![],
-            show_unknown_routes: false,
-            verbose: false,
-            debug: false,
-        };
-        let suggestions = generate_no_results_suggestions(&generic_args);
-        assert!(!suggestions.is_empty());
-        assert!(suggestions[0].contains("No events match"));
-        assert!(suggestions[1].contains("30"));
+    fn test_generate_no_results_suggestions_select_finder_binary() {
+        for (event_type, expected_command_count) in
+            [("race", 3), ("tt", 2), ("group", 2), ("workout", 3)]
+        {
+            let args = Args::parse_from(["zwift-race-finder", "-e", event_type]);
+            let suggestions = generate_no_results_suggestions(&args);
+            let commands: Vec<_> = suggestions
+                .iter()
+                .filter(|line| line.contains("cargo run"))
+                .collect();
+            assert_eq!(commands.len(), expected_command_count, "{event_type}");
+            for command in commands {
+                assert!(
+                    command.contains("cargo run --bin zwift-race-finder -- "),
+                    "{event_type}: {command}"
+                );
+            }
+        }
     }
 }

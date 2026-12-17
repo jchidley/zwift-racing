@@ -101,21 +101,11 @@ For the locally inspected netbrain/zwift, zoffline-bots, vspeed, and vpower chec
 - **Sprint Finish**: Steady power with final sprint
 - **Equipment Failure**: Power dropouts, sensor disconnections
 
-### Implementation Example
-```bash
-# Using Zwack for simple testing
-git clone https://github.com/paixaop/zwack.git
-cd zwack
-npm install
-node server.js
-# Use w/s keys to adjust power, a/d for cadence
+The original examples explored Zwack for interactive power/cadence control and
+openant for scripted profiles. These were historical candidates, not validated
+setup procedures for this project.
 
-# Using openant for automated testing
-pip install openant
-# Create custom script with specific power profile
-```
-
-## Future Integration Plans
+## Historical integration proposals
 
 1. **Automated Test Suite**
    - Create power profiles for each racing category
@@ -139,4 +129,5 @@ When using these tools:
 - Respect Zwift's Terms of Service
 - Use only for testing and development
 - Don't use for gaining unfair advantage in races
-- Consider impact on other riders if testing in public events
+
+For current project boundaries, see [agent instructions](../../AGENTS.md#planning-and-review).

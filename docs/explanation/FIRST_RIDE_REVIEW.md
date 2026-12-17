@@ -126,7 +126,7 @@ not hidden by changing timing or replacing reference results.
 
 These IDs supplement the existing S1–S8 contract, rather than renumbering it.
 Documentation tranche D is adopted; bounded FIT interval enforcement is implemented,
-while remaining enforcement and migration are separately scoped work in [Tasks](../../TASKS.md#supporting-ride-review-implementation--adopted-direction-enforcement-pending).
+while remaining enforcement and migration are separately scoped work in [Tasks](../../TASKS.md#supporting-ride-review-implementation--bounded-command-acceptance-pending).
 
 | ID / disposition | Adopted constraint | Enforcement status and limit |
 |---|---|---|

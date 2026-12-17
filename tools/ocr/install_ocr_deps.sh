@@ -59,7 +59,4 @@ fi
 echo ""
 echo "Installation complete!"
 echo ""
-echo "You can now:"
-echo "1. Run Python OCR: mask test"
-echo "2. Build Rust OCR: mask rust-build"
-echo "3. Compare both: mask compare screenshot.jpg"
+echo "For Rust and Python screenshot OCR commands and model prerequisites, see tools/ocr/SETUP_GUIDE.md."

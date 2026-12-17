@@ -21,7 +21,9 @@ race duration and filters events to fit the rider's available time.
 - [Race recording integration and external ownership](explanation/BRIDGE_AND_MULTI_RIDER_DESIGN.md)
 - [Shared-library review procedure](howto/SHARED_LIBRARY_REVIEW.md)
 
-Review is agent-assisted; there is no maintained coaching executable yet.
+The [read-only FIT interval command](howto/SHARED_LIBRARY_REVIEW.md#read-only-fit-interval-command)
+summarizes explicit intervals. Interpretation remains agent-assisted; there is no
+integrated coaching application.
 
 ## Work on predictions
 

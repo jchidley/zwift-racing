@@ -45,16 +45,17 @@ Transfer the export as bytes, not through a console that may recode Unicode.
 For example, a Windows console using IBM850 corrupts accented names in a plain
 text pipeline. Verify matching SHA-256 hashes after a cross-OS transfer.
 
-Back up the race database before applying an import. From the canonical project root:
+Back up an existing database before preview or import: preview does not apply
+route changes but can still initialize or migrate the schema. From the canonical
+project root:
 
 ```bash
 cargo run --release --bin import_client_routes -- --input /path/to/client-routes.json --dry-run
 cargo run --release --bin import_client_routes -- --input /path/to/client-routes.json
 ```
 
-Preview may initialize the database/schema but does not import route changes.
-The application still needs this explicit import: merely exporting a JSON file
-does not change the route database.
+Merely exporting a JSON file does not change the route database. Apply the
+import explicitly to install the route changes.
 
 Import validates input, writes routes and provenance in one transaction, preserves
 route creation timestamps and dependent race history, and skips identical records.

@@ -1,6 +1,8 @@
 # OCR Calibration Guide for Zwift Race Finder
 
-This guide explains how to calibrate the OCR system for different screen resolutions and Zwift versions.
+This guide explains how to calibrate the OCR system for different screen resolutions
+and Zwift versions. Run commands from the repository root; see the
+[setup guide](SETUP_GUIDE.md) for prerequisites and output handling.
 
 ## Why Calibration is Needed
 
@@ -49,7 +51,6 @@ The OCR system uses **targeted region extraction** with **field-specific preproc
 The `debug_ocr` tool helps find optimal settings for each field:
 
 ```bash
-cd /path/to/zwift-race-finder
 cargo run --release --features ocr --bin debug_ocr -- /path/to/screenshot.png
 ```
 
@@ -100,23 +101,22 @@ Create a JSON configuration file with your regions:
 
 ### Method 1: AI Vision Analysis (Groq)
 
-1. Sign up at https://console.groq.com
-2. Get your API key
-3. Use the calibration script:
+Use the [hosted-provider approval and credential procedure](SETUP_GUIDE.md#local-region-inspection-and-calibration)
+with `GROQ_API_KEY` available through the approved environment mechanism:
 
 ```bash
-cd tools/ocr
-export GROQ_API_KEY="your-api-key"
-uv run python calibrate_with_vision.py /path/to/screenshot.png --provider groq
+uv run --project tools/ocr python tools/ocr/calibrate_with_vision.py /path/to/screenshot.png \
+  --provider groq --output /absolute/private/new-ocr-regions.json
 ```
 
 ### Method 2: PaddleOCR Detection
 
-Use PaddleOCR to find all text regions:
+Use PaddleOCR to find all text regions. This helper has no output-path option;
+it writes resolution-named configuration and detection files under `ocr-configs/`
+in the working directory.
 
 ```bash
-cd tools/ocr
-uv run python calibrate_with_paddleocr.py /path/to/screenshot.png
+uv run --project tools/ocr python tools/ocr/calibrate_with_paddleocr.py /path/to/screenshot.png
 ```
 
 ### Method 3: Multi-Pass Detection
@@ -124,24 +124,16 @@ uv run python calibrate_with_paddleocr.py /path/to/screenshot.png
 Tries multiple preprocessing configurations to find optimal settings:
 
 ```bash
-cd tools/ocr
-uv run python calibrate_multipass.py /path/to/screenshot.png --validate
+uv run --project tools/ocr python tools/ocr/calibrate_multipass.py /path/to/screenshot.png \
+  --output /absolute/private/new-ocr-regions.json
 ```
-
-The scripts will:
-- Analyze the screenshot
-- Identify UI elements and their positions
-- Test different preprocessing options
-- Generate a configuration file
-- Save to `ocr-configs/`
 
 ## Visual Region Mapper (Manual Fine-Tuning)
 
 For precise manual adjustment:
 
 ```bash
-cd tools/ocr
-uv run python visual_region_mapper.py /path/to/screenshot.png
+uv run --project tools/ocr python tools/ocr/visual_region_mapper.py /path/to/screenshot.png
 
 # Controls:
 # - Click and drag to create/adjust regions
@@ -200,12 +192,13 @@ Based on testing:
 ### Testing Your Configuration
 
 ```bash
-# Test with debug tool
 cargo run --release --features ocr --bin debug_ocr -- /path/to/screenshot.png
-
-# Run full extraction
-cargo test --release --features ocr test_ocr_extraction
 ```
+
+Check whether the debug tool loaded a config from `ocr-configs/` for the screenshot
+resolution or fell back to built-in regions. For full screenshot extraction, use
+the [compact extractors](README.md); calibration output does not automatically
+change their regions.
 
 ### Advanced: API-Based Validation
 

@@ -184,5 +184,6 @@ rename frozen paths to match the combined repository name.
 
 Completed reviews belong in the library; working state remains local. Local
 readability and checksum agreement do not establish independent backup/restore
-coverage, race boundaries, calibration or physiological validity. Reusable tooling
-and synthetic numerical regressions remain in [TASKS.md](../../TASKS.md#supporting-ride-review-implementation--adopted-direction-enforcement-pending).
+coverage, race boundaries, calibration or physiological validity. The bounded
+tooling and its synthetic checks are implemented; full first-review acceptance
+remains open in [TASKS.md](../../TASKS.md#supporting-ride-review-implementation--bounded-command-acceptance-pending).

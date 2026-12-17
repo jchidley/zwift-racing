@@ -30,18 +30,18 @@ and rider-pose extraction. Availability and correctness depend on the image.
 
 ## Compact Python OCR
 
+The script prints telemetry and **overwrites `telemetry.json` in the current
+working directory**. Do not run it where that file contains data you need to
+preserve. Keep screenshots and personal outputs private and outside Git.
+Dependency installation may require network access and may refresh `uv.lock`;
+neither installation nor a lock refresh was performed during this cleanup.
+
 From the repository root:
 
 ```bash
 uv sync --project tools/ocr
 uv run --project tools/ocr python tools/ocr/zwift_ocr_compact.py /absolute/path/to/screenshot.png
 ```
-
-The script prints telemetry and **overwrites `telemetry.json` in the current
-working directory**. Do not run it where that file contains data you need to
-preserve. Keep screenshots and personal outputs private and outside Git.
-Dependency installation may require network access and may refresh `uv.lock`;
-neither installation nor a lock refresh was performed during this cleanup.
 
 `zwift_ocr_improved_final.py` remains as an enhanced screenshot extractor. Its
 CLI creates debug images by default and accepts `--validate` for plausibility
@@ -78,10 +78,8 @@ not automatically update the compact extractors' hard-coded regions.
 - Unused direct `easyocr` and `click` dependencies were removed; `groq` remains.
 
 There is no supported end-to-end video/stream wrapper or telemetry-to-race-DB
-import here. `maskfile.md` and older OCR guides contain legacy examples;
-**`mask video` and `mask debug` still refer to removed wrappers**. Use the direct
-commands above rather than those tasks. Other legacy task-runner recipes have
-not been revalidated.
+import here. Use the direct screenshot commands above; the legacy Mask workflow
+is retired.
 
 For supported **measured race-history ingestion**, use
 [the ZwiftPower export/import workflow](../../docs/howto/ZWIFTPOWER_EXPORT_STEPS.md).

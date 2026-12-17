@@ -56,11 +56,6 @@ Use uv-managed Python. The dependency declarations are in
 dependencies and broken `zwift-ocr` console command are gone. `groq` remains for
 vision-assisted calibration.
 
-```bash
-uv sync --project tools/ocr
-uv run --project tools/ocr python tools/ocr/zwift_ocr_compact.py /absolute/path/to/screenshot.png
-```
-
 `uv sync` may resolve dependencies, refresh the lockfile, and download packages.
 The existing lockfile was not refreshed during this source-only cleanup. Python,
 PaddlePaddle and PaddleOCR version compatibility must be validated on the target
@@ -70,6 +65,11 @@ engine startup may also download model files.
 The compact script prints telemetry and **overwrites `telemetry.json` in the
 current working directory**. Preserve any existing file before running it, and
 keep generated personal outputs outside Git.
+
+```bash
+uv sync --project tools/ocr
+uv run --project tools/ocr python tools/ocr/zwift_ocr_compact.py /absolute/path/to/screenshot.png
+```
 
 The enhanced screenshot extractor is also retained:
 
@@ -111,11 +111,10 @@ this cleanup; provider/model support remains unvalidated.
 
 ## Unsupported paths
 
-Do not use `zwift-ocr`, `mask video`, or `mask debug`. Their prototype/video/v3
-visualizer targets were missing or have been removed. Other recipes in
-`maskfile.md` and older guides have not been revalidated. There is no replacement
-end-to-end video/stream pipeline or supported telemetry-database summary import
-in this guide. Use screenshots with the compact extractor instead.
+The prototype `zwift-ocr` entrypoint, video and v3 visualizer wrappers, and
+legacy Mask workflow are retired. There is no replacement end-to-end video/stream
+pipeline or supported telemetry-database summary import. Use screenshots with the
+compact extractor instead.
 
 OCR output does not automatically update duration estimates or race results.
 For measured finish-time ingestion, follow

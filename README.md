@@ -15,13 +15,12 @@ on Debian/Ubuntu, `libssl-dev` and `pkg-config`. See the
 [setup tutorial](docs/tutorial/getting-started.md) for obtaining a checkout.
 
 Searches read the public Zwift API and can initialize/migrate the local SQLite
-database and create a user-stat cache. A fresh database has **no route metadata**;
-fixed-time events can still match, but calculated personal estimates need
-supported measured history and course geometry. Complete the
-[client-only route import](docs/howto/CLIENT_ROUTE_DATA.md) and
-[measured-history import](docs/howto/ZWIFTPOWER_EXPORT_STEPS.md). No route dataset is
-bundled; existing database rows and race history are retained. Back up an existing
-database before imports or schema upgrades.
+database and create a user-stat cache. Back up an existing database before imports
+or schema upgrades. A fresh database has **no route metadata**; fixed-time events
+can still match, but calculated personal estimates need supported measured history
+and course geometry. See the [client-only route import](docs/howto/CLIENT_ROUTE_DATA.md)
+and [measured-history import](docs/howto/ZWIFTPOWER_EXPORT_STEPS.md). No route dataset
+is bundled; existing database rows and race history are retained.
 
 Already built? Run either of the first two commands. Otherwise use the Cargo
 command to build and run. These equivalent examples search for races estimated
@@ -94,8 +93,8 @@ From the checkout root:
 
 | Task | Command |
 |------|---------|
-| Show CLI options without fetching events | `./target/release/zwift-race-finder --help` |
-| Show locally recorded unknown route IDs | `./target/release/zwift-race-finder --show-unknown-routes` |
+| Show CLI options without fetching events or opening SQLite | `./target/release/zwift-race-finder --help` |
+| Show locally recorded unknown route IDs (may initialize/migrate SQLite) | `./target/release/zwift-race-finder --show-unknown-routes` |
 | Explain filtering decisions | `./target/release/zwift-race-finder -s 195 -d 30 -t 15 --debug` |
 | Build default-feature binaries | `cargo build --release` |
 
